@@ -21,7 +21,7 @@
                 "type": "Point",
                 "coordinates": []
             },
-            "properties": null
+            // "properties": null
         }]
     };
 
@@ -33,9 +33,9 @@
 
     function display() {
         // clean
-        geojson.features[0].geometry.coordinates.splice(0, 1);
+        geojson.features[0].geometry.coordinates = [];
         // add
-        geojson.features[0].geometry.coordinates.push([lat, lng]);
+        geojson.features[0].geometry.coordinates.push(lat, lng);
 
         // document.write(JSON.stringify(geojson, null, 4));
         document.getElementById("screen").innerHTML = "";
