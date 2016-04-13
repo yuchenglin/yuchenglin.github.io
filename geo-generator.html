@@ -1,0 +1,50 @@
+<html>
+
+<head>
+    <title>Geo-generator</title>
+    <script>
+    function clearBox(elementID) {
+        document.getElementById(elementID).innerHTML = "";
+    }
+    </script>
+   
+</head>
+
+<body>
+    <div id="screen"></div>
+    <script type="text/javascript">
+    var geojson = {
+        "type": "FeatureCollection",
+        "features": [{
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": []
+            },
+            "properties": null
+        }]
+    };
+
+    var lat = 139.8110;
+    var lng = 35.6560;
+
+    setInterval(display,1000);
+
+
+    function display() {
+        // clean
+        geojson.features[0].geometry.coordinates.splice(0, 1);
+        // add
+        geojson.features[0].geometry.coordinates.push([lat, lng]);
+
+        // document.write(JSON.stringify(geojson, null, 4));
+        document.getElementById("screen").innerHTML = "";
+        document.getElementById("screen").innerHTML 
+            = JSON.stringify(geojson, null, 4);
+        lat = lat + 0.5;
+        lng = lng + 0.5;
+    }
+    </script>
+</body>
+
+</html>
