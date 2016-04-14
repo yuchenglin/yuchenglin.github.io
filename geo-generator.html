@@ -2,33 +2,44 @@
 
 <head>
     <title>Geo-generator</title>
-    <script>
-    function clearBox(elementID) {
-        document.getElementById(elementID).innerHTML = "";
-    }
-    </script>
-   
+    <script type="text/javascript" src="geojson.min.js"></script>
+    <!-- https://www.npmjs.com/package/geojson -->
 </head>
 
 <body>
     <div id="screen"></div>
     <script type="text/javascript">
-    var geojson = {
-        "type": "FeatureCollection",
-        "features": [{
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": []
-            },
-            // "properties": null
-        }]
-    };
 
-    var lat = 139.8110;
-    var lng = 35.6560;
+    var lat = 241.8149828910;
+    var lng = 33.83705690642;
+    
+    var data_array = [{
+        name: 'Location A',
+        x: lng,
+        y: lat
+    }];
 
-    setInterval(display,1000);
+
+    var geojson = GeoJSON.parse(data_array, {'Point': ['x', 'y']});
+
+    
+
+    // var geojson = 
+    // {
+    //     "type": "FeatureCollection",
+    //     "features": [{
+    //         "type": "Feature",
+    //         "geometry": {
+    //             "type": "Point",
+    //             "coordinates": []
+    //         },
+    //         "properties": null
+    //     }]
+    // };
+
+   
+    display();
+    // setInterval(display,1000);
 
 
     function display() {
@@ -39,10 +50,14 @@
 
         // document.write(JSON.stringify(geojson, null, 4));
         document.getElementById("screen").innerHTML = "";
-        document.getElementById("screen").innerHTML 
-            = JSON.stringify(geojson, null, 4);
+        document.getElementById("screen").innerHTML = JSON.stringify(geojson);
         lat = lat + 0.5;
         lng = lng + 0.5;
+    }
+    function seq_gen() {
+      var d = new Date();
+      var sec = Math.round(d.getTime() / 1000) % 1000 ;
+
     }
     </script>
 </body>
