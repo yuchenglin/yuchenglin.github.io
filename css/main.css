@@ -504,14 +504,23 @@ input[type="radio"] + label:before {
 .image-project {
   border-radius: 4px;
   border: 0;
-  display: inline;
-   }
+  display: inline;}
   .image-project img {
     border-radius: 4px;
     display: block;
     width: 30%;
     float: left;}
 
+.image-intro {
+  border-radius: 4px;
+  border: 0;
+  margin-bottom: 10px;
+  display: block;}
+  .image-intro img {
+    border-radius: 50%;
+    display: block;
+    width: 40%;}
+}
 
 
 /* List */
