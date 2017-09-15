@@ -72,7 +72,7 @@
 
 </ul>
 
-<p>Hello! I am <strong>Yu-Cheng (Danny)</strong>. I am a CS graduate student at USC and seeking for <strong><em>2018 summer and fall intern</em></strong> opportunities.</p>
+<p>Hello! I am Yu-Cheng (Danny). I am a CS graduate student at USC (<strong>GPA: 3.92 /4</strong>) and will graduate in Dec. 2018. I am seeking for <strong><em>2018 summer and fall intern</em></strong> opportunities.</p>
 
 <p>Feel free to check out my <a href="#project">projects</a> and <a href="#resume">resume</a>.</p>
 
@@ -92,33 +92,37 @@
 </figure>
  -->
 
-<h3 id="real-time-news-scraping-system">Real Time News Scraping System</h3>
+<h3 id="news-scraping-and-recommendation-system">News Scraping and Recommendation System</h3>
+
+<p><em>Python, MongoDB, Redis, RabbitMQ, React.js, Node.js, Elasticsearch</em></p>
 
 <ul>
-<li>Implemented data pipeline which monitors, scrapes and dedupes latest news.</li>
-<li>Implemented click event log processor which collects users’ click logs to update news preference model for each user.</li>
-<li>Deployed on AWS EC2 and improved searching feature with Elasticsearch service.</li>
+<li>Built a single web application to display latest news based on each user’s reading habit on AWS EC2.</li>
+<li>Implemented data pipeline which monitors and scrapes latest news, and eliminates duplicates from different news websites.</li>
+<li>Designed click event log processor and preference API to update news preference model for personal recommendation.</li>
+<li>Enhanced search efficiency and allowed multi-word search with Elasticsearch service; improved performance with Redis.</li>
 </ul>
 
 <p><a href="http://ec2-34-223-214-115.us-west-2.compute.amazonaws.com:3000/">Link to demo</a>
 <code>Account: demo@demo.demo</code>
 <code>Password: demodemo</code></p>
 
-<h3 id="facebook-graph-search-website-and-ios-app">Facebook Graph Search Website and iOS App</h3>
-
-<ul>
-<li>Developed responsive website with AngularJS, Bootstrap, Facebook Graph API, and backend over PHP.</li>
-<li>Implemented iOS app to display searching results via querying backend server and share using Facebook iOS SDK.</li>
-</ul>
+<hr />
 
 <h3 id="nursing-matching-platform">Nursing Matching Platform</h3>
 
-<h5 id="platform-for-matching-between-puerperia-and-nurses">Platform for matching between puerperia and nurses</h5>
+<p><em>Swift</em></p>
+
+<ul>
+<li>Developed iOS app assisting customers to find best matching nurse according to different demands.</li>
+<li>Curtailed processing time and cost comparing to previous manual matching system, possessing 5.8 thousand users.</li>
+<li>Implemented matching process using state-machine-based API including request, match, payment and contact.</li>
+</ul>
 
 <p>
 <figure class="image-project">
     
-        <img src="/images/iaunty/login.png" />
+        <img src="/images/iaunty/home.png" />
     
     
 </figure>
@@ -126,7 +130,7 @@
 
 <figure class="image-project">
     
-        <img src="/images/iaunty/login.png" />
+        <img src="/images/iaunty/customer.png" />
     
     
 </figure>
@@ -134,36 +138,85 @@
 
 <figure class="image-project">
     
-        <img src="/images/iaunty/login.png" />
+        <img src="/images/iaunty/blog.png" />
     
     
 </figure>
 
-<!-- <img src=/static/images/iaunty/login.png> --></p>
+
+<figure class="image-project">
+    
+        <img src="/images/iaunty/provider.png" />
+    
+    
+</figure>
+
+<!-- <img src=/static/images/iaunty/login.png> -->
+<em>Screenshots</em></p>
+
+<hr />
+
+<h3 id="disaster-escape-system-and-report-platform">Disaster Escape System and Report Platform</h3>
+
+<ul>
+<li>Implemented backend network for indoor positioning system based on alternative star topologies using ZigBee with Python, improving escape efficiency for Taipei Station.</li>
+<li>Created disaster report platform which allows disaster report and visualization with Ushadhidi v3 over JavaScript and PHP; contributed bug fixes and reported issues to open-source project.</li>
+</ul>
+
+<p><a href="https://ies-tser.iis.sinica.edu.tw">Link to demo</a></p>
+
+<hr />
+
+<h3 id="facebook-graph-search-website-and-ios-app">Facebook Graph Search Website and iOS App</h3>
+
+<p><em>AngularJS, Bootstrap, Swift, PHP, Facebook API</em></p>
+
+<ul>
+<li>Developed advanced Facebook search bar on responsive website using AngularJS, Bootstrap, Facebook Graph API.</li>
+<li>Built iOS app to display searching results via querying backend server and share results using Facebook iOS SDK.</li>
+</ul>
+
+<hr />
 
 <h3 id="bandwidth-control-mechanism-for-personal-wireless-routers">Bandwidth Control Mechanism for Personal Wireless Routers</h3>
 
+<p><em>Java</em></p>
+
 <ul>
-<li>Resolved QoS problems of multiple devices in the network with personal router (mobile Wi-Fi hotspot).</li>
-<li>Designed and Implemented bandwidth control mechanism including automatic feedback and trigger, bandwidth estimation and traffic control on Android devices.</li>
-<li>Experimental results reveal that the mechanism efficiently controlled bandwidth, made delay-sensitive applications work better and showed no more computation overhead.</li>
+<li>Augmented network performance of multiple devices in personal network with mobile Wi-Fi hotspot.</li>
+<li>Designed bandwidth control mechanism including automatic feedback and trigger, bandwidth estimation and traffic control
+based on Hierarchy Token Bucket algorithm; implemented on Android devices.</li>
+<li>Controlled bandwidth dynamically between different applications, improved performance of delay-sensitive applications and</li>
+<li>showed no more computation overhead.lled bandwidth, made delay-sensitive applications work better and showed no more computation overhead.</li>
 </ul>
+
+<hr />
 
 <h3 id="short-message-service-navigator">Short Message Service Navigator</h3>
 
+<p><em>Java, Google Maps API</em></p>
+
 <ul>
-<li>Developed Android app for navigating with Short Message Service to solve situations where one is cut off from the Internet but still within regular cellular network coverage.</li>
-<li>Operated by central device addressing request messages from clients, including app and pure text messages.</li>
+<li>Designed emergency navigation Android app for user without Internet connection based on Short Message Service.</li>
+<li>Retrieved suitable route from pure text requests with Google Maps API, and parsed directions back to devices.</li>
 </ul>
 
+<hr />
+
 <h3 id="portable-roll-call-system">Portable Roll Call System</h3>
+
+<p><em>PHP, MySQL</em></p>
 
 <ul>
 <li>Solved unreliability and inconvenience of taking attendance either by asking students to sign in or by calling the roll in lectures.</li>
 <li>Implemented with sensor cards and NFC feature on Android phones with backend database over PHP, and this course continued to use this system.</li>
 </ul>
 
+<hr />
+
 <h3 id="cloud-camera">Cloud Camera</h3>
+
+<p><em>PHP, MySQL</em></p>
 
 <ul>
 <li>Designed photo-sharing app’s backend over PHP based on location based service.</li>
@@ -176,7 +229,9 @@
             
               <article id="resume">
   <h1>Resume</h1>
-  <p><embed src="http://www.bellevue.edu/student-support/career-services/pdfs/resume-samples.pdf" width="100%" height="720px" type='application/pdf'></p>
+  <!-- <img src="/images/iaunty/login.png"> -->
+
+<p><embed src="/Resume_YuCheng_Lin.pdf" width="100%" height="720px" type='application/pdf'></p>
 
 </article>
 
