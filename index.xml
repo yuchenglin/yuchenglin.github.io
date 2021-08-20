@@ -1,24 +1,20 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Yu-Cheng(Danny) Lin</title>
     <link>http://yuchenglin.github.io/</link>
     <description>Recent content on Yu-Cheng(Danny) Lin</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    
-	<atom:link href="http://yuchenglin.github.io/index.xml" rel="self" type="application/rss+xml" />
-    
-    
+    <language>en-us</language><atom:link href="http://yuchenglin.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Intro</title>
       <link>http://yuchenglin.github.io/intro/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>http://yuchenglin.github.io/intro/</guid>
-      <description>--  email linkedin github  Hello! I am Yu-Cheng (Danny). I am a CS graduate student at USC, and will graduate in Dec. 2018. I am seeking for fulltime SDE opportunities.
-Recently, I did an intern at Microsoft for full-stack development and data processing. Also, I worked on side projects focusing on back-end.
-Feel free to check out my projects and resume.</description>
+      <description>email linkedin github  Hello! I am Yu-Cheng (Danny). I graduated from USC and currently live in big Seattle area.
+I work at Microsoft Dynamics 365 for back-end development. Apart from that, I&amp;rsquo;m interested in iOS and networking area.
+Feel free to check out my work and projects for more details.</description>
     </item>
     
     <item>
@@ -27,17 +23,18 @@ Feel free to check out my projects and resume.</description>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>http://yuchenglin.github.io/project/</guid>
-      <description>-- News Scraping and Recommendation System Python, MongoDB, Redis, RabbitMQ, React.js, Node.js, Elasticsearch
+      <description>News Scraping and Recommendation System, 2017 Python, MongoDB, Redis, RabbitMQ, React.js, Node.js, Elasticsearch
  Built a single web application to display latest news based on each user’s reading habit on AWS EC2. Implemented data pipeline which monitors and scrapes latest news, and eliminates duplicates from different news websites. Designed click event log processor and preference API to update news preference model for personal recommendation. Enhanced search efficiency and allowed multi-word search with Elasticsearch service; improved performance with Redis.</description>
     </item>
     
     <item>
-      <title>Resume</title>
-      <link>http://yuchenglin.github.io/resume/</link>
+      <title>Work</title>
+      <link>http://yuchenglin.github.io/work/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://yuchenglin.github.io/resume/</guid>
-      <description>-- </description>
+      <guid>http://yuchenglin.github.io/work/</guid>
+      <description>Software Engineer, Microsoft (C#, .Net, Flow, Kusto, SQL)	Feb 2019 – Present https://powerplatform.microsoft.com/en-us/dataverse/
+Dataverse API  Developed extended API features to allow users to create custom APIs without any platform code, and lighted up for existing services to improve process of internal development. Built workflows to have auto-healing mechanisms and monitor to keep track of automations, reducing manual review and response time to keep machines in healthy state.  Dataverse Data Modeling  Developed image data type in data platform consumed by application teams, including image storing with Azure blob service, file chunking mechanism, decoupling metadata schema, deployment pipeline and APIs.</description>
     </item>
     
   </channel>
