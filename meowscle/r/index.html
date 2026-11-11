@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6828699895">
+<!-- Link previews can't see the workout (it's after #), so they get one fixed card. -->
+<meta property="og:title" content="每日喵練 Meowscle">
+<meta property="og:description" content="收到一份訓練紀錄 · A workout for you">
+<meta property="og:image" content="https://yuchenglin.github.io/meowscle/r/cat.png">
+<title>每日喵練</title>
+<style>
+  :root { --paper: #dfd8c3; --card: #ebe5d2; --sunk: #d2cab2; --ink: #1c1c1c; --muted: #6b6455; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 16px/1.4 -apple-system, "PingFang TC", "PingFang SC", system-ui, sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 28px 16px 40px; }
+  h1 { margin: 0; font-size: 28px; text-align: center; letter-spacing: 1px; }
+  .stage { margin-top: 20px; padding: 14px 12px 10px; text-align: center; background: var(--card);
+           border: 3px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -9px; }
+  .stage p { margin: 0; font-size: 14px; }
+  canvas { width: 192px; height: 192px; image-rendering: pixelated; cursor: pointer; }
+  .meta { display: flex; gap: 12px; margin: 18px 0 4px; color: var(--muted); font-size: 13px; }
+  .meta span:last-child { margin-left: auto; }
+  .panel { padding: 0 10px; background: var(--card); border: 3px solid var(--ink); }
+  .row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 2px dashed rgba(28, 28, 28, 0.25); }
+  .row:last-child { border-bottom: 0; }
+  .bar { flex: none; width: 6px; border: 1px solid var(--ink); }
+  .row div { flex: 1; min-width: 0; }
+  .line { display: flex; gap: 8px; font-size: 20px; }
+  .line b { flex: 1; font-weight: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .detail { color: var(--muted); font-size: 13px; }
+  .button { display: block; margin-top: 16px; padding: 14px; text-align: center; font-size: 18px; text-decoration: none;
+            color: var(--paper); background: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--muted); }
+  .button.secondary { color: var(--ink); background: var(--card); box-shadow: 3px 3px 0 var(--ink); }
+  .problem { margin-top: 40px; text-align: center; }
+</style>
+</head>
+<body>
+<main id="page">
+  <h1 id="app">每日喵練</h1>
+</main>
+<script src="sprites.js"></script>
+<script src="strings.js"></script>
+<script src="share.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { readFragment, language, texts, partOf, dayNameKey, weightText, detailText, durationText, dateText, levelsOf, PART_COLORS } = MeowscleShare;
+  const lang = language(navigator.languages || [navigator.language || 'en']);
+  const tx = texts(self.MEOWSCLE_STRINGS, lang);
+  const page = document.getElementById('page');
+  document.documentElement.lang = lang;
+  document.getElementById('app').textContent = tx.t('每日喵練');
+  document.title = tx.t('每日喵練');
+
+  // Builds an element; strings only ever go in as text, never as HTML.
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => (k === 'style' ? Object.assign(node.style, v) : node.setAttribute(k, v)));
+    children.flat().forEach((c) => node.append(c));
+    return node;
+  }
+
+  const fragment = location.hash.slice(1);
+  const buttons = (openable) => [
+    ...(openable ? [el('a', { class: 'button', href: `meowscle://r#${fragment}` }, tx.web.open)] : []),
+    el('a', { class: 'button secondary', href: 'https://apps.apple.com/app/id6828699895' }, tx.web.get),
+  ];
+
+  readFragment(fragment).then(show, (problem) => {
+    const newer = problem && problem.kind === 'newerFormat';
+    page.append(el('p', { class: 'problem' }, tx.t(newer ? '要更新每日喵練才能打開' : '打不開這份紀錄')), ...buttons(newer));
+  });
+
+  function show(shared) {
+    const { workout, cat } = shared;
+    const title = tx.format('%@的%@', shared.owner, tx.t(dayNameKey(workout.entries)));
+    document.title = `${title} · ${tx.t('每日喵練')}`;
+    const canvas = el('canvas', { width: 48, height: 48, role: 'img', 'aria-label': cat.petName });
+    const petName = cat.petName || tx.t({ tabby: 'fur.tabby', orange: 'fur.orange', gray: 'fur.gray', black: 'fur.black', cream: 'fur.cream' }[cat.fur]);
+    page.append(
+      el('section', { class: 'stage' }, el('p', {}, tx.format('%@來作客', petName)), canvas),
+      el('div', { class: 'meta' },
+        el('span', {}, `${title}　${dateText(workout.day, lang)}`),
+        el('span', {}, durationText(workout.durationSeconds, lang)),
+        shared.sentBy ? el('span', {}, tx.format('%@ 傳來', shared.sentBy)) : []),
+      el('section', { class: 'panel' }, workout.entries.map((entry) => el('div', { class: 'row' },
+        el('span', { class: 'bar', style: { background: PART_COLORS[partOf(entry)] } }),
+        el('div', {},
+          el('div', { class: 'line' }, el('b', {}, tx.t(entry.exercise)), el('span', {}, weightText(entry, tx))),
+          el('div', { class: 'detail' }, detailText(entry, tx)))))),
+      ...buttons(true),
+    );
+    animate(canvas, levelsOf(cat.levels), cat.fur);
+  }
+
+  // The visitor waves twice on arrival, then idles (breathing, blinking); tap to wave again. Like the app's
+  // inbox, it never wears accessories.
+  function animate(canvas, levels, fur) {
+    const ctx = canvas.getContext('2d');
+    const frames = (anim) => FitPet.ANIMS[anim].map((_, i) => {
+      const image = ctx.createImageData(48, 48);
+      image.data.set(FitPet.toRGBA(FitPet.renderFrame(levels, anim, i), fur));
+      return image;
+    });
+    const idle = frames('idle');
+    const wave = frames('wave');
+    const idlePattern = [0, 1, 2, 0, 1, 2, 0, 1, 2, 3];
+    const waveMs = FitPet.ANIM_FRAME_MS.wave;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ctx.putImageData(idle[0], 0, 0);
+      return;
+    }
+    let waveStart = performance.now();
+    let waveEnd = waveStart + wave.length * waveMs * 2;
+    canvas.addEventListener('click', () => {
+      waveStart = performance.now();
+      waveEnd = waveStart + wave.length * waveMs;
+    });
+    let last = null;
+    (function tick(now) {
+      const frame = now < waveEnd
+        ? wave[Math.floor((now - waveStart) / waveMs) % wave.length]
+        : idle[idlePattern[Math.floor(now / FitPet.ANIM_FRAME_MS.idle) % idlePattern.length]];
+      if (frame !== last) ctx.putImageData(frame, 0, 0);
+      last = frame;
+      requestAnimationFrame(tick);
+    })(performance.now());
+  }
+})();
+</script>
+</body>
+</html>

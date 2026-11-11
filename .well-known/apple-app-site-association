@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["RWS9C4BA88.com.dannylin.Meowscle"],
+        "components": [
+          { "/": "/meowscle/r/*", "comment": "Workouts sent from Meowscle (docs/inbox-spec.md)" }
+        ]
+      }
+    ]
+  }
+}
