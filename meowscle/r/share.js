@@ -103,7 +103,12 @@
       const secondary = muscles(e.secondary);
       const exercise = clean(e.exercise);
       if (!exercise || !primary || !secondary) throw unreadable();
-      return { exercise, equipment: clean(e.equipment), weight: e.weight, unit: e.unit, reps: e.reps, sets: e.sets, primary, secondary };
+      // Sets that don't add up are dropped; the entry still reads as reps × sets.
+      const perSet = Array.isArray(e.perSet) && e.perSet.length === e.sets
+        && e.perSet.every((s) => Array.isArray(s) && s.length === 2 && inRange(s[0], 0, LIMITS.weight) && inRange(s[1], 1, LIMITS.reps, true))
+        ? e.perSet.map(([w, r]) => [w, r]) : null;
+      const entry = { exercise, equipment: clean(e.equipment), weight: e.weight, unit: e.unit, reps: e.reps, sets: e.sets, primary, secondary };
+      return perSet ? { ...entry, perSet } : entry;
     });
     if (!isString(cat.petName) || !isString(cat.fur) || !isString(cat.levels)) throw unreadable();
     return {
@@ -151,10 +156,14 @@
 
   const partOf = (entry) => PART_OF[entry.primary[0]] || 'upper';
 
-  /** The part most entries' primary muscles belong to (the first in PARTS on a tie), as in BodyPart.dayName. */
+  /** As in BodyPart.dayName: each entry counts once, for its first primary muscle's part (legs and glutes
+   *  together); the most wins, the first in PARTS on a tie. */
   function dayNameKey(entries) {
     const count = { upper: 0, arms: 0, legs: 0, glutes: 0 };
-    for (const e of entries) for (const m of e.primary) count[PART_OF[m]] += 1;
+    for (const e of entries) {
+      const part = PART_OF[e.primary[0]];
+      if (part) count[part === 'glutes' ? 'legs' : part] += 1;
+    }
     let top = PARTS[0];
     for (const part of PARTS) if (count[part] > count[top]) top = part;
     return count[top] > 0 ? DAY_NAMES[top] : '訓練';
@@ -166,10 +175,19 @@
     return entry.weight > 0 ? `${number(entry.weight)} ${tx.t(entry.unit === 'kg' ? '公斤' : '磅')}` : tx.t('徒手');
   }
 
+  /** Each set as in Fmt.eachSet: "60×5 · 62.5×5 · 65×3", or just reps / seconds without weight. */
+  function eachSetText(sets, timed, tx) {
+    if (sets.some(([w]) => w > 0)) return sets.map(([w, r]) => `${number(w)}×${r}`).join(' · ');
+    const list = sets.map(([, r]) => r).join(' · ');
+    return tx.format(timed ? '%@ 秒' : '%@ 下', list);
+  }
+
   function detailText(entry, tx) {
     const timed = TIMED.has(entry.exercise);
     let volume;
-    if (tx.lang === 'en') {
+    if (entry.perSet) {
+      volume = eachSetText(entry.perSet, timed, tx);
+    } else if (tx.lang === 'en') {
       const reps = timed ? `${entry.reps} s` : `${entry.reps} ${entry.reps === 1 ? 'rep' : 'reps'}`;
       volume = `${reps} × ${entry.sets} ${entry.sets === 1 ? 'set' : 'sets'}`;
     } else {
