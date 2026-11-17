@@ -79,7 +79,7 @@
     const title = tx.format('%@的%@', shared.owner, tx.t(dayNameKey(workout.entries)));
     document.title = `${title} · ${tx.t('每日喵練')}`;
     const canvas = el('canvas', { width: 48, height: 48, role: 'img', 'aria-label': cat.petName });
-    const petName = cat.petName || tx.t({ tabby: 'fur.tabby', orange: 'fur.orange', gray: 'fur.gray', black: 'fur.black', cream: 'fur.cream' }[cat.fur]);
+    const petName = cat.petName || tx.t(`fur.${cat.fur}`);
     page.append(
       el('section', { class: 'stage' }, el('p', {}, tx.format('%@來作客', petName)), canvas),
       el('div', { class: 'meta' },

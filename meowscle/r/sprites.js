@@ -40,13 +40,18 @@
     '#3f5f8f', // 24 ribbon
     '#5b7fb3', // 25 ribbon light
     '#141414', // 26 shades frame
+    '#7e6c5b', // 27 point: face mask, ears, paws, tail (fur unless the fur has points)
+    '#726253', // 28 point edge (soft corner)
+    '#4e3f2c', // 29 point stripe (tail tip)
   ];
   const C = {
     fur: 1, shade: 2, stripe: 3, ear: 4, eye: 5, hi: 6, mouth: 7, blush: 8, light: 9,
     band: 10, bandHi: 11, iron: 12, ironHi: 13, sweat: 14, spark: 15, edge: 16, crease: 17,
     lens: 18, lensHi: 19, gold: 20, goldDark: 21, leather: 22, leatherHi: 23, ribbon: 24, ribbonHi: 25,
-    frame: 26,
+    frame: 26, point: 27, pointEdge: 28, pointStripe: 29,
   };
+  // Point colours a fur doesn't set are the colours they stand in for, so only pointed furs show them.
+  const POINT_OF = { point: 'fur', pointEdge: 'edge', pointStripe: 'stripe' };
 
   // Fur colour variants as palette overrides. Every palette colour is unique, so a
   // native app can recolour the exported tabby PNGs by exact colour match.
@@ -71,11 +76,28 @@
       id: 'cream', name: '奶茶',
       colors: { fur: '#c9b08f', shade: '#a99071', stripe: '#8f7558', ear: '#6b4a3a', light: '#dcc8ab', edge: '#bca482', crease: '#b59d7d' },
     },
+    {
+      id: 'white', name: '白貓',
+      colors: {
+        fur: '#f6f3ec', shade: '#cdc6b8', stripe: '#d8d2c6', ear: '#e0a0a0', light: '#fefdf9', edge: '#e6e1d6', crease: '#ddd7cb',
+        mouth: '#b25a5c', blush: '#efb4ad',
+      },
+    },
+    {
+      // White body, gray points.
+      id: 'siamese', name: '暹羅',
+      colors: {
+        fur: '#efe7d9', shade: '#c8bdab', stripe: '#d6cdbd', ear: '#625a5b', light: '#f8f3ea', edge: '#e1d8c8', crease: '#d5cbba',
+        point: '#8a8282', pointEdge: '#7f7777', pointStripe: '#6f6768',
+        eye: '#4f97dc', mouth: '#463e3f', blush: '#a6898c',
+      },
+    },
   ];
   const paletteFor = (furId) => {
     const fur = FURS.find((f) => f.id === furId) || FURS[0];
     const pal = PALETTE.slice();
     for (const [name, hex] of Object.entries(fur.colors)) pal[C[name]] = hex;
+    for (const [name, base] of Object.entries(POINT_OF)) if (!fur.colors[name]) pal[C[name]] = pal[C[base]];
     return pal;
   };
 
@@ -108,6 +130,31 @@
   const HEAD_KEY = { '.': 0, f: C.fur, k: C.ear, s: C.stripe, e: C.eye, w: C.hi, m: C.mouth, p: C.blush };
   const HEAD_W = HEAD[0].length;
   const HEAD_X = (W - HEAD_W) / 2;
+  // Where a pointed fur (siamese) is dark: 'x' turns plain fur into C.point. Rows 0-7 are the ears.
+  const HEAD_POINTS = [
+    '..xx................xx..',
+    '..xxx..............xxx..',
+    '..xxxx............xxxx..',
+    '.xxxxxx..........xxxxxx.',
+    '.xxxxxxx........xxxxxxx.',
+    '.xx....x........x....xx.',
+    '.xx...x..........x...xx.',
+    '...x.x............x.x...',
+    '........................',
+    '.......xxxxxxxxxx.......',
+    '.....xxxxxxxxxxxxxx.....',
+    '....xxxxxxxxxxxxxxxx....',
+    '....xxxxxxxxxxxxxxxx....',
+    '.....xxxxxxxxxxxxxx.....',
+    '......xxxxxxxxxxxx......',
+    '........xxxxxxxx........',
+    '..........xxxx..........',
+    '........................',
+    '........................',
+  ];
+  const HEAD_EAR_ROWS = 8;
+  // Fur colour under the face at a head pixel, for redrawing eyes and mouths.
+  const skinAt = (c, r) => (HEAD_POINTS[r][c] === 'x' ? C.point : C.fur);
 
   // Arm poses for the LEFT arm. x > 0 points outward, y > 0 points down.
   // Vectors are multiplied by the stage's upper/fore arm lengths.
@@ -307,7 +354,7 @@
 
   function drawFeet(buf, s) {
     const foot = ellipse(s.hip, FLOOR - 0.1 - s.foot[1], s.foot[0], s.foot[1]);
-    paint(buf, union(foot, mirror(foot)), C.fur, C.shade);
+    paint(buf, union(foot, mirror(foot)), C.point, C.shade);
   }
 
   // Pixel-art muscle: light rim on top, shade under the bulge. No full outline,
@@ -377,7 +424,7 @@
     for (let r = 0; r < HEAD.length; r++) {
       for (let c = 0; c < HEAD_W; c++) {
         const k = HEAD_KEY[HEAD[r][c]];
-        if (k) set(buf, HEAD_X + c, hy + r, k);
+        if (k) set(buf, HEAD_X + c, hy + r, k === C.fur ? skinAt(c, r) : k);
       }
     }
     applyFace(buf, HEAD_X, hy, face);
@@ -458,22 +505,23 @@
 
   function applyFace(buf, hx, hy, face) {
     const p = (c, r, col) => set(buf, hx + c, hy + r, col);
+    const skin = (c, r) => p(c, r, skinAt(c, r));
     if (face === 'normal') return;
     // clear default eyes
-    for (const c of [6, 7, 15, 16]) for (const r of [10, 11]) p(c, r, C.fur);
+    for (const c of [6, 7, 15, 16]) for (const r of [10, 11]) skin(c, r);
     if (face === 'blink') {
       for (const c of [6, 7, 15, 16]) p(c, 11, C.eye);
     } else if (face === 'happy') {
       p(6, 11, C.eye); p(7, 10, C.eye); p(8, 11, C.eye);
       p(14, 11, C.eye); p(15, 10, C.eye); p(16, 11, C.eye);
       // open smile
-      for (const c of [9, 10, 11, 12, 13]) p(c, 12, C.fur);
-      for (const c of [10, 11, 12]) p(c, 13, C.fur);
+      for (const c of [9, 10, 11, 12, 13]) skin(c, 12);
+      for (const c of [10, 11, 12]) skin(c, 13);
       p(10, 12, C.mouth); p(11, 12, C.mouth); p(12, 12, C.mouth); p(11, 13, C.mouth);
     } else if (face === 'strain') {
       p(6, 9, C.eye); p(7, 10, C.eye); p(6, 11, C.eye);
       p(16, 9, C.eye); p(15, 10, C.eye); p(16, 11, C.eye);
-      for (const c of [9, 10, 11, 12, 13]) { p(c, 12, C.fur); p(c, 13, C.fur); }
+      for (const c of [9, 10, 11, 12, 13]) { skin(c, 12); skin(c, 13); }
       p(10, 13, C.mouth); p(11, 12, C.mouth); p(12, 13, C.mouth);
     }
   }
@@ -555,7 +603,7 @@
   }
 
   function drawHand(buf, s, j) {
-    paint(buf, ellipse(j.hx, j.hy, s.handR, s.handR * 0.95), C.fur, C.shade);
+    paint(buf, ellipse(j.hx, j.hy, s.handR, s.handR * 0.95), C.point, C.shade);
   }
 
   function drawSweat(buf, x, y) {
@@ -575,13 +623,14 @@
     const out = buf.slice();
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
-        if (buf[y * W + x] !== C.fur) continue;
+        const c = buf[y * W + x];
+        if (c !== C.fur && c !== C.point) continue;
         const l = !get(buf, x - 1, y);
         const r = !get(buf, x + 1, y);
         const u = !get(buf, x, y - 1);
         const d = !get(buf, x, y + 1);
         if ((l && u && !r && !d) || (r && u && !l && !d) || (l && d && !r && !u) || (r && d && !l && !u)) {
-          out[y * W + x] = C.edge;
+          out[y * W + x] = c === C.point ? C.pointEdge : C.edge;
         }
       }
     }
@@ -601,6 +650,12 @@
       }
     }
     paint(buf, mask, C.fur, C.shade);
+    // the ears, inner ear included, are all point from behind
+    for (let r = 0; r < HEAD_EAR_ROWS; r++) {
+      for (let c = 0; c < HEAD_W; c++) {
+        if (HEAD_POINTS[r][c] === 'x' || HEAD[r][c] === 'k') set(buf, HEAD_X + c, hy + r, C.point);
+      }
+    }
     for (let r = 13; r < HEAD.length; r++) {
       for (let c = 0; c < HEAD_W; c++) if (HEAD[r][c] === 's') set(buf, HEAD_X + c, hy + r, C.stripe);
     }
@@ -666,13 +721,13 @@
       [bx + dir * (reach + 2), by - 1 - 4 * rise], [bx + dir * (reach + 1), by - 2 - 8 * rise],
     ];
     const tail = union(...pts.slice(1).map(([x, y], i) => capsule(pts[i][0], pts[i][1], x, y, 1.5 - i * 0.1)));
-    paint(buf, tail, C.fur, C.shade);
+    paint(buf, tail, C.point, C.shade);
     const tip = pts[4];
     for (const v of tail) {
       const x = v % W;
       const y = (v - x) / W;
       if (Math.hypot(x + 0.5 - tip[0], y + 0.5 - tip[1]) < 1.6 || (dir * (x - bx) > reach * 0.7 && (x + y) % 3 === 0)) {
-        buf[v] = C.stripe;
+        buf[v] = C.pointStripe;
       }
     }
   }
@@ -794,9 +849,10 @@
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   }
 
-  // Convert a frame buffer to RGBA bytes in the given fur colour.
+  // Convert a frame buffer to RGBA bytes in the given fur colour, or with furId null in the base palette
+  // that sheets are exported in (point slots kept apart so the app can recolour them).
   function toRGBA(buf, furId = 'tabby') {
-    const pal = paletteFor(furId);
+    const pal = furId === null ? PALETTE : paletteFor(furId);
     const out = new Uint8Array(W * H * 4);
     for (let i = 0; i < buf.length; i++) {
       const c = pal[buf[i]];
@@ -807,5 +863,5 @@
     return out;
   }
 
-  return { W, H, PALETTE, FURS, PART_IDS, LEVELS, ANIMS, ANIM_FRAME_MS, ACCESSORY_IDS, renderFrame, renderLayer, paletteFor, toRGBA };
+  return { W, H, PALETTE, C, FURS, PART_IDS, LEVELS, ANIMS, ANIM_FRAME_MS, ACCESSORY_IDS, renderFrame, renderLayer, paletteFor, toRGBA };
 });

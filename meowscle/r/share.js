@@ -14,7 +14,7 @@
   const MAX_BYTES = 256 * 1024;
   // Same bounds as SharedWorkout.weights / reps / sets / maxEntries.
   const LIMITS = { weight: 9999, reps: 9999, sets: 999, entries: 100 };
-  const FURS = ['tabby', 'orange', 'gray', 'black', 'cream'];
+  const FURS = ['tabby', 'orange', 'gray', 'black', 'cream', 'white', 'siamese'];
   const PART_OF = {
     chest: 'upper', back: 'upper', shoulders: 'upper', core: 'upper',
     biceps: 'arms', triceps: 'arms', quads: 'legs', hamstrings: 'legs', calves: 'legs', glutes: 'glutes',
