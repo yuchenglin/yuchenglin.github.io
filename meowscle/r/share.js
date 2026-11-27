@@ -17,13 +17,13 @@
   const FURS = ['tabby', 'orange', 'gray', 'black', 'cream', 'white', 'siamese'];
   const PART_OF = {
     chest: 'upper', back: 'upper', shoulders: 'upper', core: 'upper',
-    biceps: 'arms', triceps: 'arms', quads: 'legs', hamstrings: 'legs', calves: 'legs', glutes: 'glutes',
+    biceps: 'arms', triceps: 'arms', quads: 'legs', hamstrings: 'legs', adductors: 'legs', calves: 'legs', glutes: 'glutes',
   };
   const PARTS = ['upper', 'arms', 'legs', 'glutes'];
   const PART_COLORS = { upper: '#4a6a96', arms: '#c9a03a', legs: '#5f7f4c', glutes: '#b5503e' };
   const DAY_NAMES = { upper: '上半身日', arms: '手臂日', legs: '腿日', glutes: '腿日' };
   // Library exercises whose reps are seconds (ExerciseKind.timed in Training.swift).
-  const TIMED = new Set(['平板支撐']);
+  const TIMED = new Set(['平板支撐', '側棒式']);
 
   // Text only the web page needs; everything else comes from the app's string catalog (strings.js).
   const WEB_TEXT = {
